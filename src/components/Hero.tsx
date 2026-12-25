@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Award, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Play, BadgeCheck, ShieldCheck, Layers, Users } from 'lucide-react';
 import { BRAND_INFO } from '../data/brand';
 
 const TRUST_BADGES = [
   {
-    icon: Award,
+    icon: BadgeCheck,
     title: '100%',
     subtitle: 'Bahan Berkualitas',
   },
@@ -14,7 +14,7 @@ const TRUST_BADGES = [
     subtitle: 'Proses Terjamin',
   },
   {
-    icon: Sparkles,
+    icon: Layers,
     title: 'Banyak Pilihan',
     subtitle: 'Beragam Cita Rasa',
   },
@@ -120,8 +120,8 @@ export function Hero() {
                   key={idx}
                   className="flex items-center gap-3.5 bg-white/95 backdrop-blur-md rounded-2xl border border-[#3A230F]/10 shadow-sm px-5 py-4 min-w-[230px] sm:min-w-[260px] shrink-0"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#FFF3E6] border border-[#FF8A00]/20 flex items-center justify-center text-[#FF8A00] shrink-0">
-                    <Icon className="w-5 h-5" />
+                  <div className="w-11 h-11 rounded-xl bg-[#1C1209] text-[#FF8A00] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" strokeWidth={1.75} />
                   </div>
                   <div>
                     <p className="font-heading font-bold text-sm sm:text-base text-[#1C1209] leading-tight">

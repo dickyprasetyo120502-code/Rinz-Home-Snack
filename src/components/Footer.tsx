@@ -31,7 +31,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-[#FFD8AB]/75 leading-relaxed max-w-sm">
-              Camilan rumahan pilihan yang diracik higienis untuk menemani waktu santai,
+              Cemilan rumahan pilihan yang diracik higienis untuk menemani waktu santai,
               kumpul keluarga, hingga peluang usaha Anda.
             </p>
           </div>

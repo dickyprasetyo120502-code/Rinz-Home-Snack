@@ -36,10 +36,12 @@ export function Navbar() {
 
   const handleNavClick = (id: string) => {
     setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 50);
   };
 
   return (
@@ -110,7 +112,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center">
           <a
             href={getWhatsAppUrl(
-              'Halo Tim Rins Home Snack, saya ingin memesan camilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
+              'Halo Tim Rins Home Snack, saya ingin memesan cemilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -125,7 +127,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-lg text-[#1C1209] hover:bg-[#FFD8AB]/50 transition-colors"
+          className="md:hidden relative z-50 p-2 rounded-lg text-[#1C1209] hover:bg-[#FFD8AB]/50 transition-colors cursor-pointer"
           aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={mobileMenuOpen}
         >
@@ -137,11 +139,11 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden bg-[#FFF3E6] border-b border-[#3A230F]/10 overflow-hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden bg-[#FFF3E6] border-b border-[#3A230F]/10 shadow-lg"
           >
             <div className="px-4 py-4 space-y-2">
               {NAV_LINKS.map((link) => {
@@ -167,7 +169,7 @@ export function Navbar() {
               <div className="pt-2">
                 <a
                   href={getWhatsAppUrl(
-              'Halo Tim Rins Home Snack, saya ingin memesan camilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
+              'Halo Tim Rins Home Snack, saya ingin memesan cemilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
             )}
                   target="_blank"
                   rel="noopener noreferrer"

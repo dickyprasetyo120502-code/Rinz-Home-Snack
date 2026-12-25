@@ -20,7 +20,7 @@ const BENEFITS = [
   {
     icon: PackageCheck,
     title: 'Produk Berkualitas',
-    description: 'Camilan favorit yang mudah dijual dengan repeat order tinggi.',
+    description: 'Cemilan favorit yang mudah dijual dengan repeat order tinggi.',
   },
   {
     icon: Briefcase,
@@ -35,7 +35,7 @@ const BENEFITS = [
 ];
 
 const REQUIREMENTS = [
-  'Memiliki minat berjualan produk camilan berkualitas.',
+  'Memiliki minat berjualan produk cemilan berkualitas.',
   'Bersedia menjaga standar kualitas penyimpanan dan pelayanan.',
   'Mengisi formulir pendaftaran atau berkonsultasi via WhatsApp.',
 ];
@@ -80,7 +80,7 @@ export function Partnership() {
             </h2>
             <p className="text-[#3A230F]/85 leading-relaxed">
               Dapatkan keuntungan menarik dengan menjadi reseller atau agen resmi kami.
-              Bersama Rins Home Snack, bangun bisnis camilan yang laris dan terpercaya.
+              Bersama Rins Home Snack, bangun bisnis cemilan yang laris dan terpercaya.
             </p>
 
             {/* Partnership Image */}

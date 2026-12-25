@@ -2,10 +2,10 @@ export const BRAND_INFO = {
   name: 'Rins Home Snack',
   tagline: 'Teman Ngemil, Teman Setiap Momen.',
   description:
-    'Rins Home Snack hadir dengan beragam camilan lezat pilihan terbaik dari proses yang higienis dan bahan berkualitas, cocok untuk setiap momen spesialmu.',
+    'Rins Home Snack hadir dengan beragam cemilan lezat pilihan terbaik dari proses yang higienis dan bahan berkualitas, cocok untuk setiap momen spesialmu.',
   foundedYear: '2021',
-  whatsappNumber: '6281234567890',
-  whatsappDisplay: '0812-3456-7890',
+  whatsappNumber: '6285880462647',
+  whatsappDisplay: '0858-8046-2647',
   instagramHandle: '@rinshomesnack',
   instagramUrl: 'https://www.instagram.com/rinshomesnack?hvrq=MWZwaDlzZjNvcjR6NQ==',
   tiktokUrl: 'https://www.tiktok.com/@rinshomesnack?_r=1&_t=ZS-9CWMYmsxxGo',

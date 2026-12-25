@@ -16,7 +16,7 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: 'Proses Higienis',
-    description: 'Diproduksi dengan standar kebersihan tinggi agar camilan tetap renyah dan aman.',
+    description: 'Diproduksi dengan standar kebersihan tinggi agar cemilan tetap renyah dan aman.',
   },
   {
     icon: Award,
@@ -27,7 +27,7 @@ const PILLARS = [
 
 const MISSIONS = [
   'Menggunakan bahan baku berkualitas dan segar tanpa kompromi.',
-  'Menghasilkan camilan yang lezat, renyah, dan higienis di setiap kemasan.',
+  'Menghasilkan cemilan yang lezat, renyah, dan higienis di setiap kemasan.',
   'Memberikan pelayanan terbaik dan responsif untuk pelanggan maupun mitra.',
 ];
 
@@ -48,12 +48,12 @@ export function About() {
               Tentang Kami
             </span>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-[#1C1209] leading-tight">
-              Cerita di Balik Keripik &amp; Camilan Rins Home Snack
+              Cerita di Balik Keripik &amp; Cemilan Rins Home Snack
             </h2>
             <p className="text-[#3A230F]/85 leading-relaxed">
-              Rins Home Snack adalah brand camilan rumahan yang berdiri sejak {BRAND_INFO.foundedYear}.
-              Berawal dari kecintaan terhadap camilan autentik Indonesia, kami berkomitmen
-              menghadirkan camilan berkualitas dengan bahan terbaik dan proses pengolahan yang higienis.
+              Rins Home Snack adalah brand cemilan rumahan yang berdiri sejak {BRAND_INFO.foundedYear}.
+              Berawal dari kecintaan terhadap cemilan autentik Indonesia, kami berkomitmen
+              menghadirkan cemilan berkualitas dengan bahan terbaik dan proses pengolahan yang higienis.
             </p>
             <p className="text-[#3A230F]/85 leading-relaxed">
               Setiap produk diolah secara cermat untuk menjaga kerenyahan dan kelezatan rasa,
@@ -149,7 +149,7 @@ export function About() {
                 <div className="space-y-3">
                   <h3 className="font-heading font-bold text-2xl text-[#FF8A00]">Visi</h3>
                   <p className="text-[#FFD8AB]/90 text-sm sm:text-base leading-relaxed">
-                    Menjadi brand camilan pilihan utama keluarga Indonesia dengan kualitas,
+                    Menjadi brand cemilan pilihan utama keluarga Indonesia dengan kualitas,
                     kebersihan, dan cita rasa terbaik.
                   </p>
                 </div>

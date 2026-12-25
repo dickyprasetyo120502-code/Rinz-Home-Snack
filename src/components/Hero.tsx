@@ -57,7 +57,7 @@ export function Hero() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFD8AB]/70 border border-[#FF8A00]/25 text-[#3A230F] text-xs font-semibold tracking-wide uppercase">
               <span className="w-2 h-2 rounded-full bg-[#FF8A00]" />
-              <span>Camilan Rumahan Premium Sejak {BRAND_INFO.foundedYear}</span>
+              <span>Cemilan Rumahan Premium Sejak {BRAND_INFO.foundedYear}</span>
             </div>
 
             <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.25rem] text-[#1C1209] leading-[1.15] tracking-tight">
@@ -95,7 +95,7 @@ export function Hero() {
           <div className="lg:hidden mt-2">
             <img
               src="/images/hero-bg.jpg"
-              alt="Produk Camilan Rins Home Snack"
+              alt="Produk Cemilan Rins Home Snack"
               className="w-full h-auto object-contain rounded-2xl brightness-135 contrast-115 saturate-115"
               loading="eager"
             />

@@ -48,7 +48,7 @@ export const PRODUCTS: Product[] = [
     name: 'Basreng Original',
     category: 'Basreng',
     description:
-      'Bakso goreng renyah dengan rasa gurih autentik, cocok untuk camilan santai kapan saja.',
+      'Bakso goreng renyah dengan rasa gurih autentik, cocok untuk cemilan santai kapan saja.',
     image: '/images/products/basreng.jpg',
   },
   {
@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
     name: 'Keripik Bawang',
     category: 'Keripik',
     description:
-      'Camilan klasik dengan aroma bawang yang harum dan tekstur renyah yang disukai semua usia.',
+      'Cemilan klasik dengan aroma bawang yang harum dan tekstur renyah yang disukai semua usia.',
     image: '/images/products/keripik-singkong.jpg',
   },
   {

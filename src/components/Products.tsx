@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import {
   PRODUCTS,
   PRODUCT_CATEGORIES,
@@ -60,7 +60,9 @@ function ProductSlider({ items }: { items: Product[] }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 w-full bg-[#FFF3E6] hover:bg-[#FF8A00] text-[#1C1209] hover:text-white border border-[#3A230F]/15 hover:border-[#FF8A00] font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.97-4.39-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.18.29.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.42 1.5.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.07.12.07.7-.17 1.38Z" />
+              </svg>
               <span>Pesan via WhatsApp</span>
             </a>
           </div>
@@ -91,7 +93,7 @@ export function Products() {
             Produk Kami
           </h2>
           <p className="text-[#3A230F]/80 text-sm sm:text-base">
-            Beragam pilihan camilan lezat dengan cita rasa autentik untuk menemani setiap momen spesialmu.
+            Beragam pilihan cemilan lezat dengan cita rasa autentik untuk menemani setiap momen spesialmu.
           </p>
         </motion.div>
 

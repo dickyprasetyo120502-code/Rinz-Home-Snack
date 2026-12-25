@@ -1,22 +1,89 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { MessageCircle, Star } from 'lucide-react';
-import { PRODUCTS, PRODUCT_CATEGORIES, type ProductCategory } from '../data/products';
+import {
+  PRODUCTS,
+  PRODUCT_CATEGORIES,
+  type ProductCategory,
+  type Product,
+} from '../data/products';
 import { getWhatsAppUrl } from '../data/brand';
+
+const SUB_CATEGORIES: Exclude<ProductCategory, 'Semua'>[] = ['Keripik', 'Basreng', 'Snack'];
+
+function ProductSlider({ items }: { items: Product[] }) {
+  return (
+    <div className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      {items.map((product) => (
+        <motion.article
+          key={product.id}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.25 }}
+          className="group snap-start shrink-0 w-[72vw] sm:w-[270px] lg:w-[285px] bg-white rounded-2xl border border-[#3A230F]/10 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+        >
+          {/* Product Image */}
+          <div className="relative aspect-[4/3] overflow-hidden bg-[#FFD8AB]/30">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <span className="absolute top-3 left-3 bg-[#1C1209]/85 backdrop-blur-sm text-[#FFF3E6] text-[11px] font-semibold px-3 py-1 rounded-full">
+              {product.category}
+            </span>
+            {product.isBestSeller && (
+              <span className="absolute top-3 right-3 bg-[#FF8A00] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-sm">
+                <Star className="w-3 h-3 fill-current" />
+                Best Seller
+              </span>
+            )}
+          </div>
+
+          {/* Product Info */}
+          <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div className="space-y-1.5">
+              <h3 className="font-heading font-bold text-base text-[#1C1209] group-hover:text-[#FF8A00] transition-colors">
+                {product.name}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#3A230F]/75 leading-relaxed line-clamp-3">
+                {product.description}
+              </p>
+            </div>
+
+            <a
+              href={getWhatsAppUrl(
+                `Halo Tim Rins Home Snack, saya tertarik untuk memesan produk ${product.name}. Mohon informasinya terkait ketersediaan stok dan detail pemesanannya. Terima kasih.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full bg-[#FFF3E6] hover:bg-[#FF8A00] text-[#1C1209] hover:text-white border border-[#3A230F]/15 hover:border-[#FF8A00] font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Pesan via WhatsApp</span>
+            </a>
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  );
+}
 
 export function Products() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('Semua');
-
-  const filteredProducts =
-    selectedCategory === 'Semua'
-      ? PRODUCTS
-      : PRODUCTS.filter((product) => product.category === selectedCategory);
 
   return (
     <section id="produk" className="py-20 lg:py-28 bg-[#FFF3E6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-4 mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="text-center max-w-2xl mx-auto space-y-4 mb-10"
+        >
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF8A00]">
             Katalog Pilihan
           </span>
@@ -26,7 +93,7 @@ export function Products() {
           <p className="text-[#3A230F]/80 text-sm sm:text-base">
             Beragam pilihan camilan lezat dengan cita rasa autentik untuk menemani setiap momen spesialmu.
           </p>
-        </div>
+        </motion.div>
 
         {/* Category Filter Tabs */}
         <div
@@ -55,68 +122,26 @@ export function Products() {
           })}
         </div>
 
-        {/* Product Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product) => (
-              <motion.article
-                key={product.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
-                className="group bg-white rounded-2xl border border-[#3A230F]/10 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
-              >
-                {/* Product Image */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#FFD8AB]/30">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <span className="absolute top-3 left-3 bg-[#1C1209]/85 backdrop-blur-sm text-[#FFF3E6] text-[11px] font-semibold px-3 py-1 rounded-full">
-                    {product.category}
-                  </span>
-                  {product.isBestSeller && (
-                    <span className="absolute top-3 right-3 bg-[#FF8A00] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-sm">
-                      <Star className="w-3 h-3 fill-current" />
-                      Best Seller
-                    </span>
-                  )}
+        {/* Product Display: Grouped by Category when 'Semua', or Direct Slider when filtered */}
+        {selectedCategory === 'Semua' ? (
+          <div className="space-y-10">
+            {SUB_CATEGORIES.map((cat) => {
+              const items = PRODUCTS.filter((p) => p.category === cat);
+              return (
+                <div key={cat} className="space-y-4">
+                  <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#1C1209]">
+                    {cat}
+                  </h3>
+                  <ProductSlider items={items} />
                 </div>
-
-                {/* Product Info */}
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-1.5">
-                    <h3 className="font-heading font-bold text-base text-[#1C1209] group-hover:text-[#FF8A00] transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#3A230F]/75 leading-relaxed line-clamp-3">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <a
-                    href={getWhatsAppUrl(
-                      `Halo Rins Home Snack, saya ingin memesan produk *${product.name}*. Mohon info ketersediaannya.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full bg-[#FFF3E6] hover:bg-[#FF8A00] text-[#1C1209] hover:text-white border border-[#3A230F]/15 hover:border-[#FF8A00] font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Pesan via WhatsApp</span>
-                  </a>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              );
+            })}
+          </div>
+        ) : (
+          <ProductSlider
+            items={PRODUCTS.filter((p) => p.category === selectedCategory)}
+          />
+        )}
       </div>
     </section>
   );

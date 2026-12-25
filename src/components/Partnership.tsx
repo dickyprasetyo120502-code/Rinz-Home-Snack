@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
-  BadgePercent,
+  Tag,
   PackageCheck,
-  Megaphone,
-  TrendingUp,
-  CheckCircle2,
+  Briefcase,
+  LineChart,
+  Check,
   Send,
   MessageCircle,
 } from 'lucide-react';
@@ -13,7 +13,7 @@ import { getWhatsAppUrl } from '../data/brand';
 
 const BENEFITS = [
   {
-    icon: BadgePercent,
+    icon: Tag,
     title: 'Harga Bersaing',
     description: 'Margin keuntungan menarik khusus untuk reseller dan agen resmi.',
   },
@@ -23,12 +23,12 @@ const BENEFITS = [
     description: 'Camilan favorit yang mudah dijual dengan repeat order tinggi.',
   },
   {
-    icon: Megaphone,
+    icon: Briefcase,
     title: 'Support Pemasaran',
     description: 'Tersedia materi promosi foto dan konten untuk mendukung penjualan.',
   },
   {
-    icon: TrendingUp,
+    icon: LineChart,
     title: 'Keuntungan Menarik',
     description: 'Skema kemitraan fleksibel yang bisa disesuaikan dengan skala usaha Anda.',
   },
@@ -55,13 +55,13 @@ export function Partnership() {
       return;
     }
 
-    const message = `Halo Rins Home Snack, saya ingin mendaftar kemitraan:\n- Nama: ${formData.nama}\n- No. WhatsApp: ${formData.whatsapp}\n- Kota/Wilayah: ${formData.kota}\n- Jenis Kemitraan: ${formData.jenisMitra}`;
+    const message = `Halo Tim Rins Home Snack,\n\nSaya ingin mengajukan pendaftaran kemitraan dengan data diri sebagai berikut:\nNama Lengkap: ${formData.nama}\nNomor WhatsApp: ${formData.whatsapp}\nKota / Wilayah: ${formData.kota}\nJenis Kemitraan: ${formData.jenisMitra}\n\nMohon informasi lebih lanjut mengenai prosedur selanjutnya. Terima kasih.`;
     setSubmitted(true);
     window.open(getWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <section id="kemitraan" className="py-20 lg:py-28 bg-white">
+    <section id="kemitraan" className="py-20 lg:py-28 bg-[#FFF3E6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Info & Visual */}
@@ -86,7 +86,7 @@ export function Partnership() {
             {/* Partnership Image */}
             <div className="rounded-3xl overflow-hidden border border-[#3A230F]/10 shadow-md aspect-[16/10] bg-[#FFF3E6]">
               <img
-                src="/images/kemitraan-rins.png"
+                src="/images/kemitraan-rins.jpg"
                 alt="Kerja sama kemitraan Rins Home Snack"
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
@@ -94,14 +94,16 @@ export function Partnership() {
             </div>
 
             {/* Requirements */}
-            <div className="bg-[#FFF3E6] rounded-2xl p-6 border border-[#3A230F]/10 space-y-3">
+            <div className="bg-white rounded-2xl p-6 border border-[#3A230F]/10 space-y-3 shadow-sm">
               <h3 className="font-heading font-bold text-lg text-[#1C1209]">
                 Persyaratan Kemitraan
               </h3>
               <ul className="space-y-2.5">
                 {REQUIREMENTS.map((req, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-sm text-[#3A230F]/85">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF8A00] shrink-0 mt-0.5" />
+                    <span className="w-4 h-4 rounded-full bg-[#1C1209] text-[#FF8A00] flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
+                    </span>
                     <span>{req}</span>
                   </li>
                 ))}
@@ -128,10 +130,10 @@ export function Partnership() {
                   return (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl bg-[#FFF3E6]/60 border border-[#3A230F]/10 flex items-start gap-3.5"
+                      className="p-4 rounded-2xl bg-white border border-[#3A230F]/10 flex items-start gap-3.5 shadow-sm"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-[#FFD8AB]/70 text-[#3A230F] flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5" />
+                      <div className="w-10 h-10 rounded-xl bg-[#1C1209] text-[#FF8A00] flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5" strokeWidth={1.75} />
                       </div>
                       <div>
                         <h4 className="font-heading font-semibold text-sm text-[#1C1209]">
@@ -148,7 +150,7 @@ export function Partnership() {
             </div>
 
             {/* Registration Form */}
-            <div className="bg-[#FFF3E6] rounded-3xl p-6 sm:p-8 border border-[#3A230F]/10 shadow-sm">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#3A230F]/10 shadow-sm">
               <div className="mb-6">
                 <h3 className="font-heading font-bold text-xl text-[#1C1209]">
                   Form Pendaftaran Mitra
@@ -208,7 +210,7 @@ export function Partnership() {
                       required
                       value={formData.kota}
                       onChange={(e) => setFormData({ ...formData, kota: e.target.value })}
-                      placeholder="Contoh: Tasikmalaya"
+                      placeholder="Contoh: Bekasi"
                       className="w-full px-4 py-3 rounded-xl bg-white border border-[#3A230F]/15 text-sm text-[#1C1209] placeholder:text-[#3A230F]/40 focus:outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/20"
                     />
                   </div>
@@ -243,7 +245,7 @@ export function Partnership() {
                   </button>
                   <a
                     href={getWhatsAppUrl(
-                      'Halo Rins Home Snack, saya ingin berkonsultasi mengenai peluang kemitraan.'
+                      'Halo Tim Rins Home Snack, saya ingin berkonsultasi lebih lanjut mengenai program kemitraan Rins Home Snack. Mohon informasinya terkait syarat dan keuntungannya. Terima kasih.'
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

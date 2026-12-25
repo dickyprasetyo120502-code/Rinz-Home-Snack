@@ -1,4 +1,4 @@
-export type ProductCategory = 'Semua' | 'Keripik' | 'Basreng' | 'Snack' | 'Lainnya';
+export type ProductCategory = 'Semua' | 'Keripik' | 'Basreng' | 'Snack';
 
 export interface Product {
   id: string;
@@ -14,7 +14,6 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   'Keripik',
   'Basreng',
   'Snack',
-  'Lainnya',
 ];
 
 export const PRODUCTS: Product[] = [
@@ -24,7 +23,7 @@ export const PRODUCTS: Product[] = [
     category: 'Keripik',
     description:
       'Keripik usus ayam renyah dengan racikan bumbu gurih khas rumahan yang pas di lidah.',
-    image: '/images/rins-home-hero.png',
+    image: '/images/hero-bg.jpg',
     isBestSeller: true,
   },
   {
@@ -33,7 +32,7 @@ export const PRODUCTS: Product[] = [
     category: 'Keripik',
     description:
       'Sensasi renyah keripik usus ayam berpadu dengan bumbu pedas mantap yang bikin nagih.',
-    image: '/images/about-rins-home.png',
+    image: '/images/hero-bg.jpg',
   },
   {
     id: 'keripik-usus-daun-jeruk',
@@ -41,7 +40,7 @@ export const PRODUCTS: Product[] = [
     category: 'Keripik',
     description:
       'Perpaduan gurih, pedas, dan aroma segar daun jeruk asli yang menggugah selera.',
-    image: '/images/rins-home-hero.png',
+    image: '/images/hero-bg.jpg',
     isBestSeller: true,
   },
   {
@@ -50,7 +49,7 @@ export const PRODUCTS: Product[] = [
     category: 'Basreng',
     description:
       'Bakso goreng renyah dengan rasa gurih autentik, cocok untuk camilan santai kapan saja.',
-    image: '/images/about-rins-home.png',
+    image: '/images/products/basreng.jpg',
   },
   {
     id: 'basreng-pedas',
@@ -58,7 +57,7 @@ export const PRODUCTS: Product[] = [
     category: 'Basreng',
     description:
       'Irisan bakso goreng garing dengan balutan bumbu cabai pedas yang nikmat.',
-    image: '/images/rins-home-hero.png',
+    image: '/images/products/basreng.jpg',
     isBestSeller: true,
   },
   {
@@ -67,7 +66,7 @@ export const PRODUCTS: Product[] = [
     category: 'Basreng',
     description:
       'Tekstur ekstra renyah dengan bumbu spesial yang meresap sempurna di setiap gigitan.',
-    image: '/images/about-rins-home.png',
+    image: '/images/products/basreng.jpg',
   },
   {
     id: 'keripik-kulit-ayam',
@@ -75,7 +74,7 @@ export const PRODUCTS: Product[] = [
     category: 'Keripik',
     description:
       'Kulit ayam pilihan yang diolah higienis hingga garing dan gurih tanpa rasa amis.',
-    image: '/images/rins-home-hero.png',
+    image: '/images/hero-bg.jpg',
   },
   {
     id: 'keripik-singkong-jumbo',
@@ -83,7 +82,7 @@ export const PRODUCTS: Product[] = [
     category: 'Keripik',
     description:
       'Potongan singkong pilihan yang renyah dan gurih untuk menemani waktu berkumpul.',
-    image: '/images/about-rins-home.png',
+    image: '/images/products/keripik-singkong.jpg',
   },
   {
     id: 'keripik-bawang',
@@ -91,7 +90,7 @@ export const PRODUCTS: Product[] = [
     category: 'Keripik',
     description:
       'Camilan klasik dengan aroma bawang yang harum dan tekstur renyah yang disukai semua usia.',
-    image: '/images/rins-home-hero.png',
+    image: '/images/products/keripik-singkong.jpg',
   },
   {
     id: 'snack-gabus-manis',
@@ -99,7 +98,7 @@ export const PRODUCTS: Product[] = [
     category: 'Snack',
     description:
       'Kue gabus lembut dan renyah dengan balutan rasa manis yang pas dan tidak bikin enek.',
-    image: '/images/about-rins-home.png',
+    image: '/images/products/snack-kentang.jpg',
   },
   {
     id: 'snack-kentang',
@@ -107,14 +106,6 @@ export const PRODUCTS: Product[] = [
     category: 'Snack',
     description:
       'Olahan kentang renyah dengan cita rasa gurih ringan, teman ideal di segala suasana.',
-    image: '/images/rins-home-hero.png',
-  },
-  {
-    id: 'keripik-lainnya',
-    name: 'Keripik Lainnya',
-    category: 'Lainnya',
-    description:
-      'Beragam pilihan camilan musiman dan varian spesial lainnya dari dapur Rins Home Snack.',
-    image: '/images/about-rins-home.png',
+    image: '/images/products/snack-kentang.jpg',
   },
 ];

@@ -60,9 +60,11 @@ export function Navbar() {
           }}
           className="flex items-center gap-2.5 group"
         >
-          <div className="w-10 h-10 rounded-xl bg-[#1C1209] flex items-center justify-center text-[#FF8A00] font-heading font-extrabold text-xl shadow-sm group-hover:scale-105 transition-transform">
-            R
-          </div>
+          <img
+            src="/favicon.svg"
+            alt="Logo Rins Home Snack"
+            className="w-10 h-10 rounded-full shadow-sm group-hover:scale-105 transition-transform"
+          />
           <div className="leading-tight">
             <span className="block font-heading font-bold text-lg text-[#1C1209] tracking-tight">
               Rins
@@ -107,7 +109,9 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center">
           <a
-            href={getWhatsAppUrl('Halo Rins Home Snack, saya ingin memesan camilan.')}
+            href={getWhatsAppUrl(
+              'Halo Tim Rins Home Snack, saya ingin memesan camilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#FF8A00] hover:bg-[#e57c00] text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all active:scale-95"
@@ -162,7 +166,9 @@ export function Navbar() {
               })}
               <div className="pt-2">
                 <a
-                  href={getWhatsAppUrl('Halo Rins Home Snack, saya ingin memesan camilan.')}
+                  href={getWhatsAppUrl(
+              'Halo Tim Rins Home Snack, saya ingin memesan camilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
+            )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full bg-[#FF8A00] text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm"

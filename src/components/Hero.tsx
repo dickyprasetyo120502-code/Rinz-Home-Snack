@@ -42,10 +42,10 @@ export function Hero() {
             <img
               src="/images/hero-bg.jpg"
               alt=""
-              className="w-full h-full object-contain object-right-bottom brightness-125 contrast-110 saturate-110"
+              className="w-full h-full object-contain object-right-bottom brightness-135 contrast-115 saturate-115"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#FFF3E6] via-[#FFF3E6]/35 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#FFF3E6]/40 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#FFF3E6] via-[#FFF3E6]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FFF3E6]/20 via-transparent to-transparent" />
           </div>
 
           {/* Left Content */}
@@ -96,7 +96,7 @@ export function Hero() {
             <img
               src="/images/hero-bg.jpg"
               alt="Produk Camilan Rins Home Snack"
-              className="w-full h-auto object-contain rounded-2xl brightness-125 contrast-110 saturate-110"
+              className="w-full h-auto object-contain rounded-2xl brightness-135 contrast-115 saturate-115"
               loading="eager"
             />
           </div>

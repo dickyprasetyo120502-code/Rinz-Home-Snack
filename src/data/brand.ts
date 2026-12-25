@@ -7,14 +7,21 @@ export const BRAND_INFO = {
   whatsappNumber: '6281234567890',
   whatsappDisplay: '0812-3456-7890',
   instagramHandle: '@rinshomesnack',
-  instagramUrl: 'https://instagram.com/rinshomesnack',
+  instagramUrl: 'https://www.instagram.com/rinshomesnack?hvrq=MWZwaDlzZjNvcjR6NQ==',
+  tiktokUrl: 'https://www.tiktok.com/@rinshomesnack?_r=1&_t=ZS-9CWMYmsxxGo',
   email: 'rinshomesnack@gmail.com',
-  location: 'Kota Tasikmalaya, Jawa Barat',
+  location: 'Bekasi, Jawa Barat',
   marketplaces: [
-    { name: 'Shopee', url: 'https://shopee.co.id' },
-    { name: 'Tokopedia', url: 'https://tokopedia.com' },
-    { name: 'GoFood', url: 'https://gofood.co.id' },
-    { name: 'Instagram', url: 'https://instagram.com/rinshomesnack' },
+    { name: 'Shopee', url: 'https://id.shp.ee/FFM93gMb' },
+    { name: 'Tokopedia', url: 'https://tk.tokopedia.com/ZStJ3tx1q/' },
+    {
+      name: 'TikTok',
+      url: 'https://www.tiktok.com/@rinshomesnack?_r=1&_t=ZS-9CWMYmsxxGo',
+    },
+    {
+      name: 'Instagram',
+      url: 'https://www.instagram.com/rinshomesnack?hvrq=MWZwaDlzZjNvcjR6NQ==',
+    },
   ],
 };
 

@@ -29,7 +29,7 @@ export function WhatsAppOrder() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href={getWhatsAppUrl(
-                  'Halo Rins Home Snack, saya ingin memesan camilan favorit!'
+                  'Halo Tim Rins Home Snack, saya ingin memesan camilan. Mohon informasinya mengenai pilihan produk yang tersedia dan cara pemesanannya. Terima kasih.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -57,11 +57,11 @@ export function WhatsAppOrder() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6"
           >
-            <div className="rounded-3xl overflow-hidden border border-[#FFD8AB]/15 shadow-2xl aspect-[4/3] bg-[#3A230F]/40">
+            <div className="rounded-3xl overflow-hidden border border-[#FFD8AB]/15 shadow-2xl bg-[#3A230F]/40">
               <img
-                src="/images/whatsapp-order-rins.png"
+                src="/images/whatsapp-order-rins.jpg"
                 alt="Pemesanan Rins Home Snack melalui WhatsApp"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-auto object-contain"
                 loading="lazy"
               />
             </div>

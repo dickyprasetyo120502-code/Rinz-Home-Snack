@@ -64,18 +64,10 @@ export function Navbar() {
             R
           </div>
           <div className="leading-tight">
-            <span
-              className={`block font-heading font-bold text-lg tracking-tight transition-colors ${
-                isScrolled ? 'text-[#1C1209]' : 'text-white'
-              }`}
-            >
+            <span className="block font-heading font-bold text-lg text-[#1C1209] tracking-tight">
               Rins
             </span>
-            <span
-              className={`block text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors ${
-                isScrolled ? 'text-[#3A230F]' : 'text-[#FFD8AB]'
-              }`}
-            >
+            <span className="block text-[10px] font-semibold tracking-[0.2em] text-[#3A230F] uppercase">
               Home Snack
             </span>
           </div>
@@ -96,9 +88,7 @@ export function Navbar() {
                 className={`relative text-sm font-medium transition-colors ${
                   isActive
                     ? 'text-[#FF8A00] font-semibold'
-                    : isScrolled
-                      ? 'text-[#3A230F] hover:text-[#FF8A00]'
-                      : 'text-[#FFF3E6]/90 hover:text-[#FF8A00]'
+                    : 'text-[#3A230F] hover:text-[#FF8A00]'
                 }`}
               >
                 {link.label}
@@ -131,11 +121,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className={`md:hidden p-2 rounded-lg transition-colors ${
-            isScrolled
-              ? 'text-[#1C1209] hover:bg-[#FFD8AB]/50'
-              : 'text-white hover:bg-white/10'
-          }`}
+          className="md:hidden p-2 rounded-lg text-[#1C1209] hover:bg-[#FFD8AB]/50 transition-colors"
           aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={mobileMenuOpen}
         >

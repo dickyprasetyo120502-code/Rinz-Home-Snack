@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section
       id="beranda"
-      className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 bg-[#FFF3E6] overflow-hidden"
+      className="relative pt-24 pb-10 lg:pt-28 lg:pb-14 bg-[#FFF3E6] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Hero Row: Image sits right above the Trust Badges bar */}

@@ -53,7 +53,7 @@ function MarketplaceLogo({ name }: { name: string }) {
 
 export function Contact() {
   return (
-    <section id="kontak" className="py-20 lg:py-28 bg-[#FFF3E6]">
+    <section id="kontak" className="py-12 lg:py-16 bg-[#FFF3E6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Contact Info & Marketplaces */}

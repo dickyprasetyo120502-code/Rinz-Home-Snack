@@ -33,7 +33,7 @@ const MISSIONS = [
 
 export function About() {
   return (
-    <section id="tentang-kami" className="py-20 lg:py-28 bg-[#FFF3E6]">
+    <section id="tentang-kami" className="py-12 lg:py-16 bg-[#FFF3E6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Top Editorial Row: Text Left, Clean Bright Image Box Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

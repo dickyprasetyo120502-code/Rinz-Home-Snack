@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef, type MouseEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   PRODUCTS,
   PRODUCT_CATEGORIES,
@@ -12,8 +12,65 @@ import { getWhatsAppUrl } from '../data/brand';
 const SUB_CATEGORIES: Exclude<ProductCategory, 'Semua'>[] = ['Keripik', 'Basreng', 'Snack'];
 
 function ProductSlider({ items }: { items: Product[] }) {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  const handleMouseDown = (e: MouseEvent<HTMLDivElement>) => {
+    if (!sliderRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - sliderRef.current.offsetLeft);
+    setScrollLeft(sliderRef.current.scrollLeft);
+  };
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !sliderRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - sliderRef.current.offsetLeft;
+    const walk = (x - startX) * 1.4;
+    sliderRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const stopDragging = () => setIsDragging(false);
+
+  const scrollByAmount = (direction: 'left' | 'right') => {
+    if (!sliderRef.current) return;
+    const amount = direction === 'left' ? -320 : 320;
+    sliderRef.current.scrollBy({ left: amount, behavior: 'smooth' });
+  };
+
   return (
-    <div className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="relative group/slider">
+      {/* Desktop Left/Right Arrow Buttons */}
+      <button
+        type="button"
+        onClick={() => scrollByAmount('left')}
+        aria-label="Geser produk ke kiri"
+        className="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-[#FF8A00] text-[#1C1209] hover:text-white border border-[#3A230F]/15 shadow-md items-center justify-center transition-colors cursor-pointer"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => scrollByAmount('right')}
+        aria-label="Geser produk ke kanan"
+        className="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-[#FF8A00] text-[#1C1209] hover:text-white border border-[#3A230F]/15 shadow-md items-center justify-center transition-colors cursor-pointer"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
+
+      <div
+        ref={sliderRef}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={stopDragging}
+        onMouseLeave={stopDragging}
+        className={`flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+          isDragging ? 'cursor-grabbing snap-none' : 'md:cursor-grab'
+        }`}
+      >
       {items.map((product) => (
         <motion.article
           key={product.id}
@@ -68,6 +125,7 @@ function ProductSlider({ items }: { items: Product[] }) {
           </div>
         </motion.article>
       ))}
+      </div>
     </div>
   );
 }
